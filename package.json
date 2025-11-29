@@ -1,0 +1,42 @@
+{
+  "name": "onnx-web-kit",
+  "version": "0.1.0",
+  "description": "Lightweight browser SDK for running ONNX models with WebGPU/WASM.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "npm run examples:dev",
+    "build": "npm run examples:build",
+    "examples:dev": "vite --config examples/sentiment/vite.config.js",
+    "examples:build": "vite build --config examples/sentiment/vite.config.js",
+    "preview": "vite preview --config examples/sentiment/vite.config.js"
+  },
+  "keywords": [
+    "onnx",
+    "webgpu",
+    "webassembly",
+    "ml",
+    "browser",
+    "inference"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "onnxruntime-web": "^1.23.2"
+  },
+  "overrides": {
+    "onnxruntime-web": "^1.23.2"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}
