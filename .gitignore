@@ -33,3 +33,4 @@ coverage/
 
 # Large model artifacts (kept locally / downloaded on demand)
 public/models/**/*.onnx
+public/models/**/*.onnx
