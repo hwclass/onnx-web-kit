@@ -17,7 +17,9 @@
     "build": "npm run examples:build",
     "examples:dev": "vite --config examples/sentiment/vite.config.js",
     "examples:build": "vite build --config examples/sentiment/vite.config.js",
-    "preview": "vite preview --config examples/sentiment/vite.config.js"
+    "preview": "vite preview --config examples/sentiment/vite.config.js",
+    "fetch-model": "node scripts/fetch-model.js",
+    "postinstall": "node scripts/fetch-model.js"
   },
   "keywords": [
     "onnx",

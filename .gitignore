@@ -30,3 +30,6 @@ dist/
 # Coverage / test artifacts
 coverage/
 .nyc_output/
+
+# Large model artifacts (kept locally / downloaded on demand)
+public/models/**/*.onnx

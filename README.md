@@ -18,6 +18,14 @@ Lightweight browser SDK to run ONNX models with WebGPU/WASM. Includes a minimal 
 - A modern browser; WebGPU gives best performance (Chrome/Edge 121+, flags may be needed on some platforms), falls back to WASM automatically.
 - Local assets under `public/models/…` (example sentiment model + tokenizer is provided).
 
+## Model download for the demo
+- `npm install` will try to fetch `public/models/sentiment/v1/model.onnx` if you set `MODEL_ONNX_URL` (or `ONNX_MODEL_URL`) to a direct `.onnx` download. Example:
+  ```bash
+  MODEL_ONNX_URL=https://your-hosted-model/model.onnx npm install
+  ```
+- If the file already exists locally, the download is skipped. To bypass on CI, set `SKIP_MODEL_DOWNLOAD=1`.
+- The ONNX file is ignored by git (`public/models/**/*.onnx`), so each developer can fetch it without committing large binaries.
+
 ## Install (SDK consumers)
 ```bash
 npm install onnx-web-kit

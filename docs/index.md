@@ -99,6 +99,7 @@ public/models/sentiment/v1/
   npm install
   npm run dev   # sentiment demo at http://localhost:3000
   ```
+- **Model file:** Set `MODEL_ONNX_URL` before `npm install` (or run `npm run fetch-model`) to auto-download `model.onnx`, or drop your own model at `public/models/sentiment/v1/model.onnx`.
 - **Build the demo for GitHub Pages:**
   ```bash
   npm run build
