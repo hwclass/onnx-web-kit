@@ -12,14 +12,11 @@ description: Browser-native ONNX runtime with WebGPU acceleration and WASM fallb
   />
 </p>
 
-<h1 align="center">🕹️ ONNX Web Kit</h1>
 <p align="center">
   Lightweight JavaScript SDK for running ONNX models directly in the browser with <strong>WebGPU</strong> and <strong>WASM</strong>.
 </p>
 <p align="center">
   <a href="{{ site.github.repository_url | default: 'https://github.com/hwclass/onnx-web-kit' }}" target="_blank">GitHub Repo</a>
-  •
-  <a href="{{ '/demo/' | relative_url }}" target="_blank">Live Demo</a>
 </p>
 
 ---
@@ -79,6 +76,35 @@ const result = await runTextModel(runtime, "sentiment", "I love this!");
 console.log(result.label ?? result.logits);
 ```
 
+## ⚛️ React hook example
+
+```jsx
+import React from "react";
+import useOnnxModel from "onnx-web-kit/examples/react-generic-model/useOnnxModel.js";
+
+export function SentimentWidget() {
+  const { ready, loading, error, analyze, output } = useOnnxModel({
+    modelName: "sentiment",
+    modelPath: "sentiment/v1/model.onnx",
+    tokenizerPath: "sentiment/v1/tokenizer.json",
+    modelBasePath: "/models",
+    preferredBackend: "webgpu",
+  });
+
+  const run = () => analyze("I love how simple this SDK makes browser AI!");
+
+  return (
+    <div>
+      <button onClick={run} disabled={!ready || loading}>
+        {loading ? "Running…" : "Analyze sentiment"}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+      {output && <pre>{JSON.stringify(output, null, 2)}</pre>}
+    </div>
+  );
+}
+```
+
 **Recommended model layout**
 
 ```
@@ -93,7 +119,6 @@ public/models/sentiment/v1/
 
 ## 🛠 Demo
 
-- **Live:** {{ '/demo/' | relative_url }}
 - **Local:**
   ```bash
   npm install
