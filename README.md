@@ -78,6 +78,35 @@ const result = await runTextModel(runtime, "sentiment", "I love this!");
 console.log(result);
 ```
 
+## React hook example
+
+```jsx
+import React from "react";
+import useOnnxModel from "./examples/react-generic-model/useOnnxModel.js";
+
+export function SentimentWidget() {
+  const { ready, loading, error, analyze, output } = useOnnxModel({
+    modelName: "sentiment",
+    modelPath: "sentiment/v1/model.onnx",
+    tokenizerPath: "sentiment/v1/tokenizer.json",
+    modelBasePath: "/models",
+    preferredBackend: "webgpu",
+  });
+
+  const run = () => analyze("I love how simple this SDK makes browser AI!");
+
+  return (
+    <div>
+      <button onClick={run} disabled={!ready || loading}>
+        {loading ? "Running…" : "Analyze sentiment"}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+      {output && <pre>{JSON.stringify(output, null, 2)}</pre>}
+    </div>
+  );
+}
+```
+
 ## Adding your own model
 1) Drop your ONNX and tokenizer files under `public/models/<name>/<version>/`.
    - Example layout:
