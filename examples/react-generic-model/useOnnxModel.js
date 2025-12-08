@@ -29,6 +29,7 @@ export default function useOnnxModel(options) {
     modelBasePath = "/models",
     preferredBackend = "webgpu",
     inferenceFn,
+    labels,
   } = options || {};
 
   const [ready, setReady] = useState(false);
@@ -102,6 +103,7 @@ export default function useOnnxModel(options) {
         registerModel(modelName, {
           path: modelPath,
           tokenizer: tokenizerPath,
+          labels,
         });
 
         await ensureSession();

@@ -1,7 +1,13 @@
 import { useMemo } from "react";
 import useOnnxModel from "./useOnnxModel.js";
 
-const SENTIMENT_LABELS = ["negative", "neutral", "positive"];
+const SENTIMENT_LABELS = [
+  "very negative",
+  "negative",
+  "neutral",
+  "positive",
+  "very positive",
+];
 
 function softmax(logits = []) {
   if (!logits.length) return [];
@@ -18,6 +24,7 @@ export default function useOnnxSentiment() {
     tokenizerPath: "sentiment/v1/tokenizer.json",
     modelBasePath: "/models",
     preferredBackend: "webgpu",
+    labels: SENTIMENT_LABELS,
   });
 
   const logits = useMemo(() => {
@@ -33,10 +40,11 @@ export default function useOnnxSentiment() {
   }, [logits]);
 
   const label = useMemo(() => {
+    if (output?.label) return output.label;
     if (!scores || !scores.length) return null;
     const idx = scores.indexOf(Math.max(...scores));
     return SENTIMENT_LABELS[idx] ?? `class_${idx}`;
-  }, [scores]);
+  }, [output?.label, scores]);
 
   return {
     ...state,
@@ -44,5 +52,6 @@ export default function useOnnxSentiment() {
     label,
     scores,
     logits,
+    labels: SENTIMENT_LABELS,
   };
 }

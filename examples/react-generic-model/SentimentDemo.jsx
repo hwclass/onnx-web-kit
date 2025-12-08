@@ -11,6 +11,7 @@ export default function SentimentDemo() {
     scores,
     logits,
     analyze,
+    labels: sentimentLabels,
   } = useOnnxSentiment();
 
   const [text, setText] = useState(
@@ -103,7 +104,10 @@ export default function SentimentDemo() {
               <div style={styles.resultValue}>
                 {scores
                   ? scores
-                      .map((s, idx) => `${s.toFixed(3)} (${["neg", "neu", "pos"][idx]})`)
+                      .map((s, idx) => {
+                        const lbl = sentimentLabels?.[idx] ?? `class_${idx}`;
+                        return `${s.toFixed(3)} (${lbl})`;
+                      })
                       .join("   ")
                   : "Awaiting results"}
               </div>

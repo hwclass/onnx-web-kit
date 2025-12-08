@@ -30,6 +30,13 @@ export default defineConfig({
       "Cross-Origin-Embedder-Policy": "require-corp",
       "Cross-Origin-Opener-Policy": "same-origin",
     },
+    // Allow Vite to serve the root-level node_modules where ORT lives
+    fs: {
+      allow: [
+        resolve(__dirname, "../../"),
+        resolve(__dirname, "../../node_modules"),
+      ],
+    },
   },
 
   optimizeDeps: {
