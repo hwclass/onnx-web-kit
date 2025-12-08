@@ -42,7 +42,9 @@ npm run dev          # runs the sentiment example at http://localhost:3000
 npm run build        # builds the sentiment example into dist/examples/sentiment
 ```
 
-Examples live under `examples/`; add more there following the same pattern. The sentiment example uses the SDK with the bundled ONNX model and tokenizer under `public/models/`.
+Examples live under `examples/`; add more there following the same pattern.
+- `examples/sentiment/demo`: Vanilla JS page wiring the SDK directly with the bundled sentiment model and tokenizer in `public/models/sentiment/v1/`.
+- `examples/react-generic-model`: Vite + React demo with a generic `useOnnxModel` hook and a sentiment wrapper component showing text classification end-to-end.
 
 ## Using the SDK (app code)
 ```js
